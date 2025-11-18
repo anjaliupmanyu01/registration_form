@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Registration Form</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-wrap">
+    <div class="section-banner top">Modern Registration Form</div>
+
+    <section class="card">
+      <header class="card-header">
+        <h1>Student Registration Form</h1>
+      </header>
+
+      <form class="form" id="registrationForm" autocomplete="on" novalidate>
+        <div class="row two">
+          <label>
+            <span>First Name</span>
+            <input type="text" name="firstName" placeholder="Enter first name" required />
+          </label>
+
+          <label>
+            <span>Last Name</span>
+            <input type="text" name="lastName" placeholder="Enter last name" required />
+          </label>
+        </div>
+
+        <div class="row three dob-row">
+          <label>
+            <span>Date of Birth</span>
+            <div class="dob">
+              <select name="dobDay" required>
+                <option value="">Day</option>
+                <!-- days -->
+                <script>for(let d=1;d<=31;d++)document.write(`<option>${d}</option>`)</script>
+              </select>
+              <select name="dobMonth" required>
+                <option value="">Month</option>
+                <option>January</option><option>February</option><option>March</option>
+                <option>April</option><option>May</option><option>June</option>
+                <option>July</option><option>August</option><option>September</option>
+                <option>October</option><option>November</option><option>December</option>
+              </select>
+              <select name="dobYear" required>
+                <option value="">Year</option>
+                <!-- years -->
+                <script>const now=new Date().getFullYear(); for(let y=now; y>=1950; y--) document.write(`<option>${y}</option>`)</script>
+              </select>
+            </div>
+          </label>
+
+          <label>
+            <span>Email ID</span>
+            <input type="email" name="email" placeholder="Enter email address" />
+          </label>
+
+          <label>
+            <span>Mobile Number</span>
+            <input type="tel" name="mobile" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" />
+          </label>
+        </div>
+
+        <div class="row two">
+          <fieldset class="gender-fieldset">
+            <legend>Gender</legend>
+            <label class="radio-inline"><input type="radio" name="gender" value="male" /> Male</label>
+            <label class="radio-inline"><input type="radio" name="gender" value="female" /> Female</label>
+            <label class="radio-inline"><input type="radio" name="gender" value="other" /> Other</label>
+          </fieldset>
+
+          <label>
+            <span>Address</span>
+            <textarea name="address" rows="3" placeholder="Enter your full address"></textarea>
+          </label>
+        </div>
+
+        <div class="row three">
+          <label>
+            <span>City</span>
+            <input type="text" name="city" placeholder="Enter city" />
+          </label>
+
+          <label>
+            <span>PIN Code</span>
+            <input type="text" name="pincode" placeholder="Enter 6-digit PIN code" pattern="[0-9]{6}" />
+          </label>
+
+          <label>
+            <span>State</span>
+            <input type="text" name="state" placeholder="Enter state" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            <span>Country</span>
+            <select name="country">
+              <option value="">Select country</option>
+              <option>India</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+              <option>Australia</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row hobbies">
+          <span class="label-inline">Hobbies</span>
+          <label><input type="checkbox" name="hobbies" value="drawing" /> Drawing</label>
+          <label><input type="checkbox" name="hobbies" value="sketching" /> Sketching</label>
+          <label><input type="checkbox" name="hobbies" value="singing" /> Singing</label>
+          <label><input type="checkbox" name="hobbies" value="dancing" /> Dancing</label>
+          <label><input type="checkbox" name="hobbies" value="others" /> Others</label>
+        </div>
+
+        <div class="qualifications">
+          <h2>Qualification</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Examination</th>
+                <th>Board</th>
+                <th>Percentage</th>
+                <th>Year of Passing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Class X</td>
+                <td><input type="text" name="board_x" /></td>
+                <td><input type="text" name="percent_x" /></td>
+                <td><input type="text" name="year_x" /></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Class XII</td>
+                <td><input type="text" name="board_xii" /></td>
+                <td><input type="text" name="percent_xii" /></td>
+                <td><input type="text" name="year_xii" /></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Graduation</td>
+                <td><input type="text" name="board_grad" /></td>
+                <td><input type="text" name="percent_grad" /></td>
+                <td><input type="text" name="year_grad" /></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Masters</td>
+                <td><input type="text" name="board_masters" /></td>
+                <td><input type="text" name="percent_masters" /></td>
+                <td><input type="text" name="year_masters" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row courses">
+          <span class="label-inline">Courses Applied For</span>
+          <label class="radio-inline"><input type="radio" name="course" value="BCA" /> BCA</label>
+          <label class="radio-inline"><input type="radio" name="course" value="B.Com" /> B.Com</label>
+          <label class="radio-inline"><input type="radio" name="course" value="B.Sc" /> B.Sc</label>
+          <label class="radio-inline"><input type="radio" name="course" value="B.A" /> B.A</label>
+        </div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn btn-outline">Reset</button>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="section-banner bottom">Professional Registration Form</div>
+  </main>
+
+  <script>
+    // Lightweight submit handling to prevent page reload during demo.
+    document.getElementById('registrationForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const form = e.target;
+      // Simple validation example:
+      const first = form.firstName.value.trim();
+      if(!first){
+        alert('Please enter first name.');
+        form.firstName.focus();
+        return;
+      }
+      // You can replace this with real AJAX submission logic.
+      alert('Form submitted (demo). Check console for form data.');
+      console.log('Form data:', Object.fromEntries(new FormData(form).entries()));
+    });
+  </script>
+</body>
+</html>
